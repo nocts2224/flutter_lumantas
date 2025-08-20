@@ -1,0 +1,88 @@
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    // ───────────────────── Part 2: Dart Fundamentals ─────────────────────
+    // Variables
+    int age = 20;
+    double height = 5.5;
+    String name = 'John';
+    bool isStudent = true;
+
+    // List / Map
+    List<String> fruits = ['Apple', 'Banana', 'Orange'];
+    Map<String, int> scores = {'Math': 90, 'Science': 85};
+
+    // For loop that prints numbers 1–5
+    for (int i = 1; i <= 5; i++) {
+      print(i);
+    }
+
+    // While loop that prints numbers 1–5
+    int j = 1;
+    while (j <= 5) {
+      print(j);
+      j++;
+    }
+
+    // final and const declaration
+    final String school = 'MDC';
+    const int year = 2025;
+
+    // ───────────────────── Part 3: Flutter UI  ─────────────────────
+    // The widget code below is the static page design
+    return MaterialApp(
+      title: 'Prelim App',
+      home: Scaffold(
+        appBar: AppBar(
+          title: Text('Prelim App'),
+          backgroundColor: Colors.blue,
+        ),
+        bottomNavigationBar: BottomNavigationBar(
+          backgroundColor: Colors.blue,
+          items: const [
+            BottomNavigationBarItem(
+              icon: Icon(Icons.home),
+              label: 'Home',
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.settings),
+              label: 'Settings',
+            ),
+          ],
+        ),
+        body: Center(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: const [
+              Text(
+                'Steps on how to setup Flutter/Dart:',
+                textAlign: TextAlign.center,
+              ),
+              SizedBox(height: 10),
+              Text(
+                '1. Install Flutter SDK\n'
+                '2. Add Flutter to PATH\n'
+                '3. Install Android Studio\n'
+                '4. Create new Flutter project',
+                textAlign: TextAlign.center,
+              ),
+              SizedBox(height: 20),
+              Text(
+                'Difference between Flutter and Dart:\n'
+                '- Flutter is the framework (UI toolkit)\n'
+                '- Dart is the programming language used by Flutter',
+                textAlign: TextAlign.center,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
